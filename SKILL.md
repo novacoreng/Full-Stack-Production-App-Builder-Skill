@@ -287,3 +287,6 @@ For every build, evaluate `workflows/video-20-point-predeploy-security.md` along
 
 ## Mandatory phased builds and user full-test checkpoints
 Always follow `workflows/mandatory-phases-user-full-test.md`. Every implementation phase must have locked scope, applicable mandatory security/privacy/accessibility/infrastructure checks, automated and interactive verification, GitHub checkpoint, ZIP handoff and the full roadmap with verified completion ticks. After every build, explicitly offer a full end-to-end preview test so the user can debug on the go. Provide real preview/install links and concise test scenarios only when verified. Track reported issues through reproduction, root cause, fix and retest; never claim an untested fix is verified. Preserve preview-first and production release gates.
+
+## Mandatory architecture, abuse and real-world QA
+Every build and phase must follow `workflows/architecture-abuse-real-world-qa.md`: assess the scalable reference architecture in the TRD, evaluate all fourteen abuse cases and demonstrate the five applicable real-world interaction scenarios (offline, large text, saved forms, double taps, dark mode). Record evidence, fix and retest, block acceptance on mandatory failures or unverified controls, and offer full preview testing. Managed equivalents and justified simpler architectures are allowed.
