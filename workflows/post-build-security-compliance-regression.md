@@ -90,3 +90,5 @@ Use together with `workflows/security.md`, `workflows/security-audit-methodology
 
 ## Video 20-point security checklist
 In addition to the screenshot-derived controls above, run the applicability and evidence review in `workflows/video-20-point-predeploy-security.md` after each build, with full applicable verification before deployment. The video groups its 20 checks into injection/input, auth/access, secrets/tokens and config/hygiene. Do not claim 100% security or treat the video as a controlled comparison of coding models.
+
+Also apply the fourteen-case regression matrix in `workflows/architecture-abuse-real-world-qa.md`, including negative quantities and concurrent redemption limits. Reuse evidence for overlapping controls without omitting coverage.
