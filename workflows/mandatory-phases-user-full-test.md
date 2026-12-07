@@ -43,3 +43,5 @@ For every reported issue:
 - Next phase and production release gate status
 
 Do not proceed to production with unresolved critical security vulnerabilities, material applicable legal failures, or mandatory acceptance tests marked NOT TESTED/BLOCKED. Preview-first testing and explicit production approval remain required where the project policy demands it.
+
+Every phase must also apply `workflows/architecture-abuse-real-world-qa.md`, including all fourteen abuse cases and five real-world interaction scenarios. Show actual observed behavior and link evidence; do not tick unverified controls.
