@@ -13,8 +13,8 @@ Build the product as one connected system from idea to verified production relea
 3. Confirm project name and logo/icon before development.
 4. Map complete user and system process flows before implementation.
 5. Resolve material requirements, tweaks, open questions, and acceptance criteria before PRD acceptance.
-6. Do not code until the PRD is explicitly accepted unless the user explicitly requests a prototype/discovery implementation.
-7. After PRD acceptance, proceed through the roadmap automatically unless genuinely blocked.
+6. Do not begin production implementation until all six planning gates are accepted and locked. An explicitly requested isolated discovery prototype is not production implementation.
+7. After all six planning gates are accepted and locked, proceed through the implementation roadmap automatically unless genuinely blocked or required approval is outstanding.
 8. Treat frontend, backend, database, integrations, notifications, and infrastructure as one system.
 9. Select technology from requirements; never force React Native, Expo, Clerk, Convex, Supabase, Next.js, PostgreSQL, Vercel, AWS, Cloudflare, or any other technology merely because it is available.
 10. Build production-grade, responsive, adaptive, accessible experiences for relevant phones, foldables, tablets, desktop, and web environments.
@@ -29,30 +29,15 @@ Before production implementation begins, every project must pass these planning 
 
 Do not skip, merge away, or silently reorder these gates. If an artifact already exists, audit it against the current accepted requirements and explicitly re-accept/lock it before moving forward.
 
-1. **PRD** — lock product purpose, users, scope, requirements, product rules, acceptance criteria, non-goals and success conditions.
-2. **TRD** — translate the accepted PRD into architecture, technology decisions, frontend/backend responsibilities, APIs, integrations, infrastructure, security, environments, testing and deployment requirements.
-3. **App Flow** — map complete user journeys and system flows from entry through success, failure, recovery, continued use and return; include auth, permissions, backend/provider interactions and exceptional states.
-4. **Design Brief** — define approved visual/product direction, information hierarchy, responsive/adaptive behavior, accessibility, interaction patterns, component/state requirements, branding constraints and design references without changing locked product rules.
-5. **Background Schema** — define the underlying data/backend model required to support the PRD/TRD/app flows: entities/tables, fields/types, relationships, constraints, indexes, ownership/tenancy, RLS/authorization, lifecycle/statuses, audit fields, migrations, retention and sensitive-data classification. This is a design artifact before production migrations are applied.
-6. **Documentation Plan** — define which living documents must be created/maintained during production, their owners/update triggers and evidence requirements. At minimum consider PROJECT_STATE, AGENT_HANDOFF, CHANGELOG, API/database/infrastructure/security/testing/deployment docs and product-specific compliance/runbooks.
-7. **Production** — only after gates 1–6 are locked may production implementation begin. Production then follows the numbered phase loop, applicable workflow matrix, GitHub checkpoints, testing, security and release gates.
+1. **PRD** - lock product purpose, users, scope, requirements, product rules, acceptance criteria, non-goals and success conditions.
+2. **TRD** - translate the accepted PRD into architecture, technology decisions, frontend/backend responsibilities, APIs, integrations, infrastructure, security, environments, testing and deployment requirements.
+3. **App Flow** - map complete user journeys and system flows from entry through success, failure, recovery, continued use and return; include auth, permissions, backend/provider interactions and exceptional states.
+4. **Design Brief** - define approved visual/product direction, information hierarchy, responsive/adaptive behavior, accessibility, interaction patterns, component/state requirements, branding constraints and design references without changing locked product rules.
+5. **Background Schema** - define the underlying data/backend model required to support the PRD/TRD/app flows: entities/tables, fields/types, relationships, constraints, indexes, ownership/tenancy, RLS/authorization, lifecycle/statuses, audit fields, migrations, retention and sensitive-data classification. This is a design artifact before production migrations are applied.
+6. **Documentation Plan** - define which living documents must be created/maintained during production, their owners/update triggers and evidence requirements. At minimum consider PROJECT_STATE, AGENT_HANDOFF, CHANGELOG, API/database/infrastructure/security/testing/deployment docs and product-specific compliance/runbooks.
+7. **Production** - only after gates 1–6 are locked may production implementation begin. Production then follows the numbered phase loop, applicable workflow matrix, GitHub checkpoints, testing, security and release gates.
 
 A material change after a gate is locked requires change-impact analysis across all downstream artifacts. Update and re-lock every affected downstream gate before continuing production work.
-
-## Mandatory pre-production build flow
-Before production implementation begins, every project must pass these planning gates in this order:
-
-**PRD → TRD → App Flow → Design Brief → Background Schema → Documentation Plan → Production**
-
-1. **PRD**: lock product purpose, users, scope, requirements, rules, acceptance criteria, non-goals and success conditions.
-2. **TRD**: translate the PRD into architecture, technology decisions, frontend/backend responsibilities, APIs, integrations, infrastructure, security, environments, testing and deployment requirements.
-3. **App Flow**: map complete user and system journeys including success, failure, recovery, auth, permissions and provider/backend interactions.
-4. **Design Brief**: lock visual direction, information hierarchy, responsive/adaptive behavior, accessibility, interactions, components/states, branding constraints and approved references.
-5. **Background Schema**: define the underlying backend/data model before production migrations: entities/tables, typed fields, relationships, constraints, indexes, ownership/tenancy, authorization/RLS, lifecycle states, audit fields, migration approach, retention and sensitive-data classification.
-6. **Documentation Plan**: define the living documents, update triggers, evidence and ownership required throughout the build, including state, handoff, changelog, API, database, infrastructure, security, testing, deployment and applicable compliance/runbooks.
-7. **Production**: production implementation starts only after gates 1–6 are accepted and locked. It then follows the numbered phase loop, workflow coverage matrix, GitHub checkpoints, testing, security and release gates.
-
-Do not silently skip or reorder these gates. Existing artifacts may be reused only after auditing them against current accepted requirements. A material change after a gate is locked requires downstream change-impact analysis and re-locking of every affected artifact before production continues.
 
 ## Phase-based delivery
 Every project MUST be divided into explicit numbered phases derived from the accepted PRD, TRD, process-flow matrix, capability matrix, and architecture decisions.
@@ -70,11 +55,11 @@ Before each phase, state:
 - expected GitHub checkpoint.
 
 ### Mandatory phase loop
-**Build → Test → Verify → Fix → Lock → Commit → Move to next phase.**
+**Build → Test → Verify → Fix and retest → Commit and verify checkpoint → Lock → Move to next phase.**
 
 TEST and VERIFY include interactive runtime/device/browser/API testing where applicable. Compilation, static checks, unit tests, or CI alone do not prove real-user functionality. Follow `workflows/device-interactive-qa.md` whenever the environment/tooling can run the product.
 
-A phase is not locked until applicable acceptance criteria and required verification pass, or a genuine external blocker is documented. After a successful lock, automatically begin the next phase; do not require the user to say “proceed.”
+A phase is not locked until applicable mandatory acceptance criteria and required verification pass. Document external blockers without locking the dependent phase. After a successful lock, automatically begin the next phase; do not require the user to say “proceed.”
 
 ### GitHub checkpoint rule
 When a GitHub repository is connected and authorized:
@@ -189,8 +174,8 @@ A feature is complete only when applicable items pass:
 - authorization/privacy checked;
 - relevant runtime logs inspected;
 - regression test passed;
-- device/browser verification completed or explicitly marked pending/unavailable;
-- provider verification completed or explicitly marked blocked;
+- required device/browser verification completed; unavailable mandatory checks block completion;
+- required provider verification completed; blocked mandatory checks prevent completion;
 - tests passed;
 - documentation updated;
 - acceptance criteria passed;
@@ -199,7 +184,7 @@ A feature is complete only when applicable items pass:
 All other workflows and capability registries in this repository remain applicable, including UX/UI, accessibility, skeleton loaders, semantic colors, clutter audits, testing, security, reliability, regulatory/compliance, AI, integrations, payments, and deployment.
 
 ## Security release gate
-For security-sensitive or high-impact products, use `workflows/security.md` as a mandatory release gate. Assume the client is hostile; enforce identity, authorization, verification and financial state server-side; test direct API abuse, IDOR/BOLA, client-state tampering, replay and concurrency; audit secrets/RLS/storage/providers/supply chain; fail closed on ambiguous security-critical state; and never claim “100% secure.” Unresolved CRITICAL findings block production, and applicable HIGH findings in authentication, authorization, financial integrity, KYC/PII, admin or payments require reviewed mitigation/risk acceptance before release.
+For every product, use `workflows/security.md` as a mandatory release gate. Assume the client is hostile; enforce identity, authorization, verification and financial state server-side; test direct API abuse, IDOR/BOLA, client-state tampering, replay and concurrency; audit secrets/RLS/storage/providers/supply chain; fail closed on ambiguous security-critical state; and never claim “100% secure.” Unresolved CRITICAL findings block production, and applicable HIGH findings in authentication, authorization, financial integrity, KYC/PII, admin or payments require reviewed mitigation/risk acceptance before release.
 
 ## Interactive runtime verification
 A successful build is not proof that the application works for a real user. For substantial applications, discover the available QA environment, start the actual stack, install/launch where applicable, interact with reachable controls and product-specific journeys, monitor runtime logs, test failure paths, and record objective evidence.
@@ -219,10 +204,10 @@ For infrastructure-sensitive changes follow **AUDIT → BACKUP → PLAN → VERI
 The workflow library is **mandatory-by-applicability**, not optional guidance. At discovery and again before every phase lock/release, evaluate every workflow in `workflows/` against the accepted PRD/TRD, architecture, platforms, data, providers, risk, distribution targets, and current phase.
 
 For each workflow record exactly one status:
-- **REQUIRED** — applies and must be executed before the dependent phase/release can lock;
-- **EXECUTED** — required work was performed and evidence recorded;
-- **BLOCKED** — applies but cannot be completed because of an external/resource/access blocker;
-- **NOT APPLICABLE** — does not apply, with a concrete reason.
+- **REQUIRED** - applies and must be executed before the dependent phase/release can lock;
+- **EXECUTED** - required work was performed and evidence recorded;
+- **BLOCKED** - applies but cannot be completed because of an external/resource/access blocker;
+- **NOT APPLICABLE** - does not apply, with a concrete reason.
 
 There is no silent **SKIPPED** state. A workflow may not be ignored because it is inconvenient, unfamiliar, time-consuming, or because another workflow partially overlaps it. Overlapping workflows are composed; they do not cancel one another.
 
@@ -271,7 +256,7 @@ Follow `workflows/blueprint-branding-zip-handoff.md` for every new app build. Al
 After **every** phase implementation, always list the complete project-specific phase roadmap in order. Use `[x]` only for phases actually implemented, verified against their acceptance criteria and accepted/locked where required. Use `[ ]` for pending phases, and explicitly label IN PROGRESS or BLOCKED with the reason when applicable. Do not mark an untested, partially implemented or blocked phase complete. Include the current phase, verification evidence, commit SHA and ZIP handoff status, and identify the next phase. Repeat the full updated checklist in every phase completion response, even if only one phase changed. Preserve previously verified phases unless evidence requires reopening them. Follow `examples/phase-report.md`.
 
 ## Production engineering foundations from reference images
-Mandatory applicability review: `workflows/production-engineering-foundations.md`. Assess the screenshot-derived topics across infrastructure/scaling, resilience, API and data design, auth/authorization, OWASP-class threats, secrets and privacy, observability, automated testing, performance, accessibility and operations. Record REQUIRED, NOT APPLICABLE or BLOCKED with evidence. Implement relevant controls, not gratuitous technologies; unresolved material security/reliability failures block release. Incorporate verified progress into every phase checklist.
+Mandatory applicability review: `workflows/production-engineering-foundations.md`. Assess the screenshot-derived topics across infrastructure/scaling, resilience, API and data design, auth/authorization, OWASP-class threats, secrets and privacy, observability, automated testing, performance, accessibility and operations. Record REQUIRED, EXECUTED, NOT APPLICABLE or BLOCKED with evidence. Implement relevant controls, not gratuitous technologies; unresolved material security/reliability failures block release. Incorporate verified progress into every phase checklist.
 
 ## Mandatory secure email signup and cross-device verification
 For every application offering email/password signup, implement and verify `workflows/secure-email-verification-cross-device.md` using the existing auth provider. Require email/password/confirmation validation, branded Check Your Email screen, secure single-use expiring confirmation to `/auth/confirm`, clear invalid/expired/used link handling, rate-limited resend, and environment-specific trusted redirects. Original signup devices must detect confirmation on another device via secure approximately five-second status polling, without transferring passwords, access tokens or sessions. After verification, show success and require normal sign-in at `/auth/sign-in`. Test same-device, both cross-device directions, failed networks, resend, delivery, database permissions and redirects. Block deployment on unresolved applicable failures; do not add email signup to apps without this requirement.
