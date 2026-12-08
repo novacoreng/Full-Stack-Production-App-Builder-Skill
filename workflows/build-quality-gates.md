@@ -4,18 +4,18 @@ Use this workflow for every implementation phase and for every release candidate
 
 ## Phase loop
 
-**Build → Test → Verify → Fix → Lock → Move to next phase.**
+**Build → Test → Verify → Fix and retest → Commit and verify checkpoint → Lock → Move to next phase.**
 
 Never treat a successful compiler/build as sufficient verification.
 
-## Gate 1 — Product and scope
+## Gate 1 - Product and scope
 Before implementation:
 - Confirm the approved requirement IDs and acceptance criteria.
 - Confirm the affected process flows.
 - Perform change-impact analysis across UX/UI, frontend, API, database, integrations, security, tests, docs, and deployment.
 - Confirm required infrastructure exists or mark the phase blocked.
 
-## Gate 2 — UI quality
+## Gate 2 - UI quality
 For every user-facing screen and state, verify:
 - clear visual hierarchy and one obvious primary action
 - consistent spacing, typography, iconography, borders, radii, elevation, and design tokens
@@ -31,7 +31,7 @@ For every user-facing screen and state, verify:
 - destructive actions are distinguishable and appropriately confirmed
 - visual clutter is removed; secondary information is progressively disclosed
 
-## Gate 3 — Responsive and adaptive behavior
+## Gate 3 - Responsive and adaptive behavior
 Verify actual behavior at relevant window sizes, not only named devices:
 - compact phone
 - standard/large phone
@@ -43,7 +43,7 @@ Verify actual behavior at relevant window sizes, not only named devices:
 
 Do not merely scale a desktop layout down. Recompose navigation, density, columns, sheets, and detail views according to available space.
 
-## Gate 4 — Accessibility
+## Gate 4 - Accessibility
 Where applicable, verify:
 - semantic HTML/native semantics
 - keyboard navigation
@@ -61,7 +61,7 @@ Where applicable, verify:
 
 Use automated accessibility checks plus manual interaction checks.
 
-## Gate 5 — Functional and integration verification
+## Gate 5 - Functional and integration verification
 Test the complete flow:
 
 user action → UI validation → auth/authz → API → backend → database → external service → response → UI state.
@@ -79,7 +79,7 @@ Cover:
 - stale data/concurrency
 - rollback/recovery
 
-## Gate 6 — Production code quality
+## Gate 6 - Production code quality
 Run the appropriate checks:
 - typecheck
 - lint
@@ -94,7 +94,7 @@ Run the appropriate checks:
 
 Inspect warnings as well as errors. Do not suppress a warning merely to make a gate pass without documenting the reason.
 
-## Gate 7 — Security
+## Gate 7 - Security
 Verify:
 - authentication and session handling
 - authorization at backend boundaries
@@ -108,7 +108,7 @@ Verify:
 - idempotency for sensitive mutations
 - secrets are not committed, logged, bundled, or exposed to the client
 
-## Gate 8 — Runtime verification
+## Gate 8 - Runtime verification
 Run the real application where possible. Verify the deployed or local runtime rather than relying only on source inspection.
 
 For web apps inspect:
@@ -123,7 +123,7 @@ For web apps inspect:
 
 For mobile apps inspect equivalent device/runtime behavior.
 
-## Gate 9 — Documentation and state
+## Gate 9 - Documentation and state
 Before locking:
 - update `PROJECT_STATE.md`
 - update `AGENT_HANDOFF.md`
@@ -133,7 +133,7 @@ Before locking:
 - record known limitations and external blockers
 - record the exact deployment/build identifier when available
 
-## Gate 10 — Lock and checkpoint
+## Gate 10 - Lock and checkpoint
 A phase may be locked only when every applicable gate passes.
 
 The lock record must contain:
@@ -155,7 +155,7 @@ If any gate fails:
 
 **Fix → re-test → re-verify.**
 
-Do not move to the next phase and do not label the phase complete until the gate passes or a genuine external blocker is explicitly recorded.
+Do not lock or advance the dependent phase until every mandatory gate passes. Record external blockers and continue only independent authorized work without claiming phase completion.
 
 If a later change breaks a locked phase, perform change-impact analysis, document the regression, re-run affected gates, and create a new checkpoint commit.
 
