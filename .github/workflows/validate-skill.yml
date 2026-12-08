@@ -21,8 +21,8 @@ jobs:
           set -euo pipefail
           test -f SKILL.md
           test -f README.md
-          grep -q '^---$' SKILL.md
-          grep -q '^name: full-stack-production-app-builder$' SKILL.md
+          grep -qx -- '---' SKILL.md
+          grep -qx 'name: full-stack-production-app-builder' SKILL.md
           grep -q '^description:' SKILL.md
           test -f workflows/infrastructure.md
           test -f workflows/test-admin.md
@@ -47,34 +47,34 @@ jobs:
           test -f templates/WORKFLOW-COVERAGE-MATRIX.md
           test -f templates/PRE-PRODUCTION-GATES.md
           test -f workflows/blueprint-branding-zip-handoff.md
-          grep -q 'Interactive runtime verification' SKILL.md
-          grep -q 'No silent dead controls' SKILL.md
-          grep -q 'Security release gate' SKILL.md
-          grep -q 'never trust the client' workflows/security.md
-          grep -q 'SECURITY GATES PASSED FOR CURRENT TESTED SCOPE' workflows/security.md
-          grep -q 'AUDIT → THREAT MODEL → ATTACK TEST' SKILL.md
-          grep -q 'AUDIT → BACKUP → PLAN → VERIFY RECOVERY' workflows/deployment.md
-          grep -q 'Direct internet → origin HTTPS' workflows/cloudflare-origin-security.md
-          grep -q 'Strict workflow applicability gate' SKILL.md
-          grep -q 'Mandatory consumer trust and anti-deception gate' SKILL.md
-          grep -q 'Mandatory legal, privacy, accessibility and transparency checklist' SKILL.md
-          grep -q 'Fonts and images licensing' workflows/consumer-trust-privacy.md
-          grep -q 'Data deletion request' workflows/consumer-trust-privacy.md
-          grep -q 'There is no silent \*\*SKIPPED\*\* state' SKILL.md
-          grep -q 'Every file under' templates/WORKFLOW-COVERAGE-MATRIX.md
-          grep -q 'PRD → TRD → App Flow → Design Brief → Background Schema → Documentation Plan → Production' SKILL.md
-          grep -q 'Production entry remains BLOCKED' templates/PRE-PRODUCTION-GATES.md
-          grep -q 'Blueprint documentation, pre-build logo concept and ZIP delivery' SKILL.md
-          grep -q 'Build ZIP delivery' workflows/blueprint-branding-zip-handoff.md
+          grep -Fq 'Interactive runtime verification' SKILL.md
+          grep -Fq 'No silent dead controls' SKILL.md
+          grep -Fq 'Security release gate' SKILL.md
+          grep -Fq 'never trust the client' workflows/security.md
+          grep -Fq 'SECURITY GATES PASSED FOR CURRENT TESTED SCOPE' workflows/security.md
+          grep -Fq 'AUDIT → THREAT MODEL → ATTACK TEST' SKILL.md
+          grep -Fq 'AUDIT → BACKUP → PLAN → VERIFY RECOVERY' workflows/deployment.md
+          grep -Fq 'direct internet → origin HTTP/HTTPS → blocked' workflows/cloudflare-origin-security.md
+          grep -Fq 'Strict workflow applicability gate' SKILL.md
+          grep -Fq 'Mandatory consumer trust and anti-deception gate' SKILL.md
+          grep -Fq 'Mandatory legal, privacy, accessibility and transparency checklist' SKILL.md
+          grep -Fq 'Fonts and images licensing' workflows/consumer-trust-privacy.md
+          grep -Fq 'Data deletion request' workflows/consumer-trust-privacy.md
+          grep -Fq 'There is no silent **SKIPPED** state' SKILL.md
+          grep -Fq 'Every file under' templates/WORKFLOW-COVERAGE-MATRIX.md
+          grep -Fq 'PRD → TRD → App Flow → Design Brief → Background Schema → Documentation Plan → Production' SKILL.md
+          grep -Fq 'Production entry remains BLOCKED' templates/PRE-PRODUCTION-GATES.md
+          grep -Fq 'Blueprint documentation, pre-build logo concept and ZIP delivery' SKILL.md
+          grep -Fq 'Build ZIP delivery' workflows/blueprint-branding-zip-handoff.md
           test -f workflows/secure-email-verification-cross-device.md
-          grep -q 'Mandatory secure email signup and cross-device verification' SKILL.md
-          grep -q 'Verification matrix' workflows/secure-email-verification-cross-device.md
-          grep -q 'Mandatory phase completion checklist after every build' SKILL.md
-          grep -q 'Complete phase roadmap (mandatory after every phase)' examples/phase-report.md
+          grep -Fq 'Mandatory secure email signup and cross-device verification' SKILL.md
+          grep -Fq 'Verification matrix' workflows/secure-email-verification-cross-device.md
+          grep -Fq 'Mandatory phase completion checklist after every build' SKILL.md
+          grep -Fq 'Complete phase roadmap (mandatory after every phase)' examples/phase-report.md
 
       - name: Reject common secret/artifact files
         shell: bash
         run: |
           set -euo pipefail
-          ! find . -type f \( -name '.env' -o -name '*.pem' -o -name '*.key' -o -name 'credentials.json' -o -name 'service-account*.json' \) -not -path './.git/*' | grep -q .
-          ! find . -type d \( -name node_modules -o -name .next -o -name dist -o -name build -o -name .expo \) -not -path './.git/*' | grep -q .
+          ! find . -type f \( -name '.env' -o -name '*.pem' -o -name '*.key' -o -name 'credentials.json' -o -name 'service-account*.json' \) -not -path './.git/*' | grep -Fq .
+          ! find . -type d \( -name node_modules -o -name .next -o -name dist -o -name build -o -name .expo \) -not -path './.git/*' | grep -Fq .
