@@ -6,18 +6,18 @@ A reusable AI-agent skill for taking web and mobile applications from idea to ve
 
 This repository contains the actual skill source, not only a prompt or README.
 
-- `SKILL.md` — canonical skill instructions and execution rules
-- `workflows/` — discovery, requirements, PRD, TRD, UX/UI, UI quality/accessibility, web/mobile, adaptive/foldables, frontend/backend, API/database, auth/payments, infrastructure, testing, debugging, security, supply chain, performance, deployment, GitHub, legal/compliance, and tool orchestration
-- `templates/` — PRD, TRD, Product Contract, process flows, feature matrix, infrastructure matrix, test-admin lifecycle, testing, security, deployment, database, project state, handoff, and device test matrix
-- `references/` — platform, accessibility, security, engineering standards, Android, iOS, web, and foldable guidance
-- `adapters/` — ChatGPT, Claude, and Codex platform notes
-- `examples/` — phase reporting example
+- `SKILL.md` - canonical skill instructions and execution rules
+- `workflows/` - discovery, requirements, PRD, TRD, UX/UI, UI quality/accessibility, web/mobile, adaptive/foldables, frontend/backend, API/database, auth/payments, infrastructure, testing, debugging, security, supply chain, performance, deployment, GitHub, legal/compliance, and tool orchestration
+- `templates/` - PRD, TRD, Product Contract, process flows, feature matrix, infrastructure matrix, test-admin lifecycle, testing, security, deployment, database, project state, handoff, and device test matrix
+- `references/` - platform, accessibility, security, engineering standards, Android, iOS, web, and foldable guidance
+- `adapters/` - ChatGPT, Claude, and Codex platform notes
+- `examples/` - phase reporting example
 
 ## Mandatory build loop
 
 Every implementation phase follows:
 
-**Build → Test → Verify → Fix → Lock → Move to next phase.**
+**Build → Test → Verify → Fix and retest → Commit and verify checkpoint → Lock → Move to next phase.**
 
 A phase cannot be locked while required tests, acceptance criteria, integration checks, security checks, runtime verification, UI/accessibility verification, or documentation remain unresolved.
 
