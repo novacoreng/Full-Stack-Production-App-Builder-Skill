@@ -21,10 +21,10 @@ Keep documentation minimal but complete, versioned and consistent with implement
 
 ## Logo concept approval before phase build
 1. Check whether a real, approved brand logo already exists in user assets or the repository. If so, preserve it exactly unless an explicit redesign is requested.
-2. For a new brand without an approved logo, prepare a **clearly labeled logo concept** before the first production implementation phase. Include intended visual direction, color rationale, light/dark usage, app icon/favicon considerations and legibility at small sizes.
-3. Provide an actual visual concept when image creation is supported and requested/authorized; otherwise provide a written concept and mark visual asset generation BLOCKED, rather than falsely claiming an image exists.
+2. For a new brand or explicitly requested redesign, follow `workflows/brand-identity-design.md` and generate six distinct high-resolution visual boards with all ten required elements before branded implementation.
+3. Actual visual boards are mandatory. If generation is unavailable, mark BLOCKED; written descriptions cannot satisfy the gate.
 4. Request approval or revisions. Do not promote a concept to the official logo, replace supplied brand assets or implement it across the app before approval.
-5. Record the approved asset, variants, license/provenance and decision in the design brief. If approval is outstanding, the brand-asset gate remains BLOCKED; documentation work may continue but branded production build does not start.
+5. Prepare and verify the complete production branding package defined in `workflows/brand-identity-design.md`. Record the approved asset, variants, license/provenance and decision in the design brief. If approval is outstanding, the brand-asset gate remains BLOCKED; documentation work may continue but branded production build does not start.
 
 ## Build ZIP delivery
 - For **each completed phase build**, offer and, when filesystem tooling is available, generate a downloadable ZIP snapshot containing that phase's deliverable source, relevant documentation, configuration examples, assets and a manifest identifying project, phase, version, commit and validation status.
