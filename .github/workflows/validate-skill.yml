@@ -47,6 +47,10 @@ jobs:
           test -f templates/WORKFLOW-COVERAGE-MATRIX.md
           test -f templates/PRE-PRODUCTION-GATES.md
           test -f workflows/blueprint-branding-zip-handoff.md
+          test -f workflows/brand-identity-design.md
+          grep -Fq 'Mandatory six-concept brand identity design' SKILL.md
+          grep -Fq 'Six separate visual concept boards' workflows/brand-identity-design.md
+          grep -Fq 'Production-ready branding package' workflows/brand-identity-design.md
           grep -Fq 'Interactive runtime verification' SKILL.md
           grep -Fq 'No silent dead controls' SKILL.md
           grep -Fq 'Security release gate' SKILL.md
