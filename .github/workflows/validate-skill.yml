@@ -20,6 +20,8 @@ jobs:
         run: |
           set -euo pipefail
           test -f SKILL.md
+          test -f workflows/multiplatform-modular-delivery.md
+          grep -Fq 'Mandatory multi-platform and modular delivery review' SKILL.md
           test -f README.md
           grep -qx -- '---' SKILL.md
           grep -qx 'name: full-stack-production-app-builder' SKILL.md
