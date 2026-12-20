@@ -70,3 +70,6 @@ Use `SKILL.md` as the canonical entry point and load supporting workflows/refere
 ## Production principle
 
 The skill does not declare a project production-ready merely because it builds. Required requirements, integrations, infrastructure, tests, security, privacy/compliance checks, UI/accessibility gates, deployment, observability, recovery, and verification gates must pass.
+
+## Mandatory anti-clone and account lockout review
+Apply `workflows/anti-clone-account-lockout.md` in every build and applicable post-phase regression. Enforce server-side sensitive logic, entitlements and prompts, secret and source-map protection, protected-route authorization, rate and row limits, and production artifact inspection. For password authentication enforce the 3rd/15-minute, 6th/30-minute, 7th/reset-required account lockout and 25 requests per IP per rolling 15 minutes, with verified recovery and session revocation. Mandatory failures or unverified controls block acceptance.
