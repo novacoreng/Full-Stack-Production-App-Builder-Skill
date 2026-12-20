@@ -284,3 +284,6 @@ For every application and after every build phase, inspect the entire accessible
 
 ## Mandatory multi-platform and modular delivery review
 Follow `workflows/multiplatform-modular-delivery.md` for every build. Assess platform-specific UX, shared business logic, applicable capability modules, real data, provider readiness, free-tier limitations and phase evidence. Preserve approved functionality and never activate unverified integrations or fabricate success. Use the approved TRD stack, not a fixed stack.
+
+## Mandatory anti-clone and account lockout review
+Apply `workflows/anti-clone-account-lockout.md` in every build and applicable post-phase regression. Enforce server-side sensitive logic, entitlements and prompts, secret and source-map protection, protected-route authorization, rate and row limits, and production artifact inspection. For password authentication enforce the 3rd/15-minute, 6th/30-minute, 7th/reset-required account lockout and 25 requests per IP per rolling 15 minutes, with verified recovery and session revocation. Mandatory failures or unverified controls block acceptance.
