@@ -212,3 +212,6 @@ Security controls must also be operationally efficient: avoid N+1 authorization 
 
 ## Every-build adversarial regression gate
 Use `workflows/post-build-security-compliance-regression.md` after every build to assess the user-supplied advanced protocol/cryptography/injection attack list and business-logic abuse list. Prioritize authorization, privilege escalation, secrets, payments, AI abuse, paywall bypass, signup policy and database isolation. Run only authorized, bounded tests; distinguish evidence-backed findings from untested hypotheses. Applicable critical failures block acceptance.
+
+## Mandatory anti-clone and account lockout review
+Apply `workflows/anti-clone-account-lockout.md` in every build and applicable post-phase regression. Enforce server-side sensitive logic, entitlements and prompts, secret and source-map protection, protected-route authorization, rate and row limits, and production artifact inspection. For password authentication enforce the 3rd/15-minute, 6th/30-minute, 7th/reset-required account lockout and 25 requests per IP per rolling 15 minutes, with verified recovery and session revocation. Mandatory failures or unverified controls block acceptance.
