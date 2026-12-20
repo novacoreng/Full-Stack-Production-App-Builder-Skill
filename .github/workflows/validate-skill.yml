@@ -20,6 +20,11 @@ jobs:
         run: |
           set -euo pipefail
           test -f SKILL.md
+          test -f workflows/anti-clone-account-lockout.md
+          grep -Fq 'Mandatory implementation and evidence gate' SKILL.md
+          grep -Fq 'Mandatory implementation and evidence gate' workflows/anti-clone-account-lockout.md
+          grep -Fq 'seventh requires password reset' workflows/anti-clone-account-lockout.md
+          grep -Fq '25 sign-in requests' workflows/anti-clone-account-lockout.md
           test -f workflows/multiplatform-modular-delivery.md
           grep -Fq 'Mandatory multi-platform and modular delivery review' SKILL.md
           test -f README.md
