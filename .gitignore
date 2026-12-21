@@ -29,3 +29,6 @@ coverage/
 *.swp
 *.swo
 *~
+
+# Generated MCP knowledge (rebuilt from canonical originals)
+mcp/generated/

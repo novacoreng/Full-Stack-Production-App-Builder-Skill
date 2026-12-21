@@ -1,0 +1,22 @@
+{
+  "name": "full-stack-production-app-builder-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "build": "node mcp/scripts/build-knowledge.mjs",
+    "prestart": "npm run build",
+    "start": "node mcp/src/stdio.mjs",
+    "preserve": "npm run build",
+    "serve": "node mcp/src/http-local.mjs",
+    "test": "npm run build && node --test mcp/test/*.test.mjs",
+    "audit:licenses": "node mcp/scripts/audit-licenses.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "3.25.76"
+  }
+}
