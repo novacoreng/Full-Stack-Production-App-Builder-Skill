@@ -124,3 +124,14 @@ test('actual HTTP loopback process: SDK client exercises complete MCP interface'
     await exited;
   }
 });
+
+test('Vercel function entry point serves the same authenticated MCP implementation', async () => {
+  process.env.MCP_ACCESS_TOKEN = token;
+  process.env.MCP_ALLOWED_ORIGINS = '';
+  const { default: api } = await import('../../api/mcp.js');
+  const unauth = await api.fetch(request(init, { headers: { ...headers, authorization: '' } }));
+  assert.equal(unauth.status, 401);
+  const authorized = await api.fetch(request());
+  assert.equal(authorized.status, 200);
+  assert.equal((await authorized.json()).result.serverInfo.name, 'full-stack-production-app-builder');
+});

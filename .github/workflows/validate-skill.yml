@@ -87,5 +87,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ! find . -type f \( -name '.env' -o -name '*.pem' -o -name '*.key' -o -name 'credentials.json' -o -name 'service-account*.json' \) -not -path './.git/*' | grep -Fq .
-          ! find . -type d \( -name node_modules -o -name .next -o -name dist -o -name build -o -name .expo \) -not -path './.git/*' | grep -Fq .
+          forbidden_files=$(find . -type f \( -name '.env' -o -name '*.pem' -o -name '*.key' -o -name 'credentials.json' -o -name 'service-account*.json' \) -not -path './.git/*' -print -quit)
+          forbidden_dirs=$(find . -type d \( -name node_modules -o -name .next -o -name dist -o -name build -o -name .expo \) -not -path './.git/*' -print -quit)
+          test -z "$forbidden_files"
+          test -z "$forbidden_dirs"

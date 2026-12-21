@@ -4,7 +4,13 @@
   "installCommand": "npm ci --ignore-scripts",
   "buildCommand": "npm run build",
   "functions": {
-    "api/mcp.js": { "maxDuration": 10 }
+    "api/mcp.js": {
+      "maxDuration": 10,
+      "includeFiles": "mcp/generated/knowledge.json"
+    }
   },
-  "git": { "deploymentEnabled": false }
+  "git": {
+    "deploymentEnabled": false
+  },
+  "outputDirectory": "public"
 }
