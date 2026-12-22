@@ -60,7 +60,7 @@ export function search(query, group = 'all', limit = 8) {
   })) };
 }
 export const bundles = Object.freeze({
-  'build': ['SKILL.md', 'templates/WORKFLOW-COVERAGE-MATRIX.md', 'templates/PRE-PRODUCTION-GATES.md', 'workflows/mandatory-phases-user-full-test.md', 'workflows/build-quality-gates.md', 'examples/phase-report.md', 'workflows/blueprint-branding-zip-handoff.md', 'README.md'],
+  'build': ['SKILL.md', 'templates/WORKFLOW-COVERAGE-MATRIX.md', 'templates/PRE-PRODUCTION-GATES.md', 'workflows/mandatory-phases-user-full-test.md', 'workflows/continuous-phase-execution.md', 'templates/CONTINUOUS-EXECUTION-STATE.md', 'workflows/build-quality-gates.md', 'examples/phase-report.md', 'workflows/blueprint-branding-zip-handoff.md', 'README.md'],
   'security': ['SKILL.md', 'workflows/security.md', 'workflows/anti-clone-account-lockout.md', 'workflows/post-build-security-compliance-regression.md', 'workflows/video-20-point-predeploy-security.md', 'templates/SECURITY_CONTROL_MATRIX.md', 'workflows/secure-email-verification-cross-device.md', 'workflows/abuse-cost-controls.md'],
   'testing': ['SKILL.md', 'workflows/testing.md', 'workflows/device-interactive-qa.md', 'workflows/expo-eas-simulator-testing.md', 'workflows/mandatory-phases-user-full-test.md', 'workflows/debugging-methodology.md', 'templates/DEVICE_INTERACTIVE_QA.md'],
   'branding': ['SKILL.md', 'workflows/brand-identity-design.md', 'workflows/blueprint-branding-zip-handoff.md', 'workflows/ui-quality-accessibility.md'],

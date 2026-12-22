@@ -15,9 +15,9 @@ failure behavior.
 | 3. stdio and authenticated HTTP, abuse limits | Verified locally | Actual subprocess stdio and loopback HTTP client exercise all MCP features. Security negatives for unauthorized/origin/host/method/body/protocol/limits. |
 | 4. Documentation, license inventory and CI | Verified locally | Clean lockfile install; 9/9 test suites passed; live npm audit zero reported vulnerabilities; 95/95 dependency notices matched committed inventory. Vercel entry point exercised directly; actual GitHub CI passed on Node 22 and 24. Vercel cloud build remains unverified. |
 | 5. GitHub checkpoint and review | Verified | Review branch mcp-production-app-builder; phase 02–04 trees match tested local snapshots byte-for-byte. GitHub Actions run 50792849492 completed successfully on Node 22 and 24. Main unchanged. |
-| 6. Vercel preview and deployment | BLOCKED / not authorized | No deployed endpoint; cloud build, platform rate limits, client smoke tests and owner approval outstanding. |
+| 6. Vercel preview and deployment | BLOCKED / not authorized | No deployed endpoint; cloud build, platform rate limits, client smoke tests and owner approval outstanding. |\n| 7. Continuous phase execution and user controls | Implemented, CI pending | Mandatory workflow, state template, safe words, automatic phase progression, MCP server instructions/prompts and protocol-level regression tests added. |
 
-Current catalog digest: 7f0269192a6ba589f85c03647110268c38bdb3fbe130bd983418228a7b244be2 (includes appended README).
+The previously recorded catalog digest is superseded by the new workflow, template, SKILL and README updates. The catalog is regenerated from canonical sources during build/test; use the digest printed by the current CI run.
 
 The initial live audit found a high-severity Zod advisory (GHSA-mrhx-c7xc-m3w5).
 Upgraded to Zod 4.6.7 and reran live npm audit: zero reported vulnerabilities
@@ -39,3 +39,20 @@ See ARCHITECTURE.md and README.md for constraints and recovery.
 Phase 05 records the observed verification above. It changes only this evidence
 document, not the tested MCP runtime, package lock or catalog. Until separately
 authorized and verified, Phase 06 remains blocked. Do not deploy.
+
+
+## Phase 07: continuous execution policy
+
+Added `workflows/continuous-phase-execution.md` and
+`templates/CONTINUOUS-EXECUTION-STATE.md`. The root SKILL and README now require
+continuous progression through eligible phases, full-roadmap updates after each
+lock, normal material questions and approval gates, and continued independent
+work while a specific action is awaiting approval. Standalone user commands are
+STOP, PAUSE, CONTINUE, PROCEED and STATUS, with explicit precedence. The six MCP
+prompts and server instructions carry the same policy; the build bundle and
+protocol tests cover the new sources. This phase is implemented in the branch;
+independent GitHub CI is required before it is marked verified.
+
+Execution remains session-bound. The policy does not imply an always-on
+background agent after the host platform ends or suspends a run. Vercel deployment
+remains blocked and unauthorized.

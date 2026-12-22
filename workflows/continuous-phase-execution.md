@@ -1,0 +1,60 @@
+# Continuous phase execution and user control
+
+## Purpose
+
+This workflow prevents an agent from treating each completed phase as the end of a build session. The default execution mode is continuous, phase-by-phase delivery. The agent must keep moving through the accepted roadmap without asking the user to say "proceed" after every ordinary phase.
+
+## Mandatory continuous execution loop
+
+For every accepted project roadmap:
+
+1. Establish the complete ordered phase list, dependencies, acceptance criteria, approval gates and known blockers.
+2. Before a phase, briefly state its objective and scope, then begin it. Do not wait for a routine "proceed" response unless the user explicitly requested per-phase approval.
+3. Execute the full phase loop: **Build -> Test -> Verify -> Fix and retest -> Commit and verify checkpoint -> Lock**.
+4. Once a phase is genuinely complete and locked, report that it is complete, update the full roadmap and immediately begin the next eligible phase in the same active execution. Do not end the response or task merely to wait for a new user message.
+5. Continue through all eligible phases until the accepted roadmap is complete, the user issues STOP or PAUSE, an actual dependency blocks all remaining work, a required approval is outstanding, or the execution environment reaches a genuine time, tool, quota or session limit.
+6. Do not mark a phase complete to maintain momentum. A phase with a mandatory failed, untested or blocked dependency remains BLOCKED. Continue other independent, authorized work where possible.
+7. Keep the user informed with concise milestone updates. After each phase, show the full roadmap with truthful statuses, evidence/checkpoint and the next phase being started. The update is a progress report, not a request for permission to continue.
+8. Do not ask "Should I proceed?" at an ordinary phase boundary. Ask questions only when the answer materially changes requirements, architecture, safety, cost, legal obligations, user-visible behavior or an approval gate.
+9. If a question or approval is needed for one action, isolate that action. Continue independent work that does not depend on the answer. Do not bypass the approval or pretend the blocked action was completed.
+10. If work must yield because the platform ends execution or a genuine limit is reached, write the exact phase, last verified checkpoint, completed work, outstanding work, approvals and next action to PROJECT_STATE.md and AGENT_HANDOFF.md. Resume from that checkpoint when execution is available again.
+
+Silence is not STOP, PAUSE, rejection or withdrawal of authorization. Do not wait at ordinary phase boundaries for a user response. This rule does not grant permission for actions outside the user's approved scope.
+
+## User control words
+
+Recognize the following commands case-insensitively when the user sends the word as a standalone instruction or clearly directs the agent to use it. Do not trigger a command merely because the word appears in quoted text, code, a document or an unrelated sentence.
+
+| Command | Required behavior |
+| --- | --- |
+| **STOP** | Stop the build loop immediately. Do not start another phase or initiate another mutation. If an atomic operation is already in progress, reach a safe boundary, avoid leaving a partial destructive operation, record the exact state and stop. |
+| **PAUSE** | Finish only the current safe atomic step, save and verify the checkpoint/state, report what is paused and do not start the next phase. |
+| **CONTINUE** | Resume from the last verified checkpoint and automatically continue through all eligible, already-authorized phases. |
+| **PROCEED** | Start or resume the next clearly described phase/action and continue automatically. It confirms only the scope described; it does not override a separate approval requirement. |
+| **STATUS** | Return the current roadmap, phase, blockers, approvals and last verified checkpoint without starting new implementation work. |
+
+Command precedence is **STOP > PAUSE > mandatory approval/blocker > CONTINUE/PROCEED > default continuous execution**. STOP and PAUSE always take effect. CONTINUE and PROCEED never override security controls, legal review, owner permissions, budget limits, destructive-action confirmation or an explicit deployment approval gate.
+
+## Questions and approvals remain normal
+
+Continuous execution is not permission to guess. Obtain the user's answer or explicit approval where required by the existing skill, product contract, platform policy or law. Examples include material unresolved requirements, irreversible/destructive production changes, spending, external communications, credential rotation, sensitive-data processing, legal decisions, brand selection where selection is required, and production deployment.
+
+While waiting for an approval, continue independent tasks and phases that do not depend on it. If every remaining phase depends on the approval, record the exact decision required, the impact and the resume point. Do not repeatedly prompt the user or silently assume consent.
+
+## Execution-session limitation
+
+This workflow governs an active agent execution. It does not create an always-on background process and cannot make an agent continue after the host platform has ended or suspended execution. Never promise work will continue while no execution runtime is active. Persist the handoff so the work can resume without repeating completed phases when the user returns or starts a new run.
+
+## Required phase report
+
+After each phase, report:
+
+- phase name and **COMPLETED** or **BLOCKED** status;
+- objective and scope delivered;
+- tests, runtime checks and evidence actually obtained;
+- issues found, fixes and retest results;
+- GitHub checkpoint and verified commit SHA, when applicable;
+- full roadmap with completed, active, blocked and pending phases;
+- the next eligible phase and the work being started immediately.
+
+Do not report only the latest phase. Never invent test results, commits, approvals, deployments or background execution.

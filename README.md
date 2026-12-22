@@ -234,3 +234,20 @@ The dependency inventory is in [mcp/docs/dependency-licenses.json](mcp/docs/depe
 the direct dependencies are the official MCP TypeScript SDK and Zod, both MIT.
 Keep dependency notices intact. See [MCP project evidence](mcp/docs/PROJECT_STATE.md)
 for current local results, known limitations and remaining release gates.
+
+
+## Continuous phase-by-phase execution
+
+The builder runs the accepted roadmap in **continuous mode** by default. It announces each phase, executes build/test/verification/fixes/checkpoint/lock, reports the completed phase and full roadmap, then immediately starts the next eligible phase. It does not ask for routine "proceed" approval after every phase. Questions and explicit approvals remain required for material decisions and gated actions. While an approval is pending, independent authorized work continues.
+
+User control words are case-insensitive standalone instructions:
+
+- **STOP**: halt the build loop.
+- **PAUSE**: save a safe checkpoint and suspend before starting another phase.
+- **CONTINUE**: resume from the last verified checkpoint.
+- **PROCEED**: confirm the described next action and resume continuous execution.
+- **STATUS**: show progress without starting implementation.
+
+STOP takes precedence over PAUSE, then mandatory approval/blockers, then CONTINUE/PROCEED. These commands never bypass safety, legal, budget, destructive-action or deployment approvals. Silence is not STOP. See [continuous phase execution](workflows/continuous-phase-execution.md) and [the execution-state template](templates/CONTINUOUS-EXECUTION-STATE.md).
+
+Continuous mode applies while an agent execution is active. It cannot keep running after the host platform ends or suspends that execution. In that case, persist PROJECT_STATE.md and AGENT_HANDOFF.md and resume from the last verified checkpoint when execution is available again.

@@ -92,3 +92,16 @@ of the skill repository.
   Automatic Git deployment stays disabled. Record deployment identifier, commit,
   test evidence and rollback plan. Do not mark the cloud gate complete based
   on a successful local test.
+
+
+## Continuous phase execution
+
+The MCP server instructions and all six prompts require continuous progression
+through every eligible authorized phase. The agent reports each locked phase and
+the full roadmap, then starts the next eligible phase without a routine user
+"proceed" prompt. STOP, PAUSE, CONTINUE, PROCEED and STATUS are standalone user
+control words. They never bypass approval, security, legal, budget, destructive
+action or deployment gates. A blocked dependency does not prevent independent
+authorized work. The state and handoff are persisted when execution yields.
+This behavior is limited to an active host execution and is not an always-on
+background service.

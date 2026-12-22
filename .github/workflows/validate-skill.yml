@@ -2,7 +2,7 @@ name: Validate Skill Package
 
 on:
   push:
-    branches: [main]
+    branches: [main, mcp-production-app-builder]
   pull_request:
     branches: [main]
 
@@ -28,6 +28,12 @@ jobs:
           test -f workflows/multiplatform-modular-delivery.md
           grep -Fq 'Mandatory multi-platform and modular delivery review' SKILL.md
           test -f README.md
+          test -f workflows/continuous-phase-execution.md
+          test -f templates/CONTINUOUS-EXECUTION-STATE.md
+          grep -Fq 'Mandatory continuous phase execution and user control' SKILL.md
+          grep -Fq 'immediately begin the next eligible phase' workflows/continuous-phase-execution.md
+          grep -Fq 'Silence is not STOP' workflows/continuous-phase-execution.md
+          grep -Fq 'STOP' templates/CONTINUOUS-EXECUTION-STATE.md
           grep -qx -- '---' SKILL.md
           grep -qx 'name: full-stack-production-app-builder' SKILL.md
           grep -q '^description:' SKILL.md

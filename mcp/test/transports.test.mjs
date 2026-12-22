@@ -34,6 +34,12 @@ async function exercise(client) {
   for (const prompt of prompts.prompts) {
     const result = await client.getPrompt({ name: prompt.name, arguments: { project: 'Example project' } });
     assert.match(result.messages[0].content.text, /SKILL\.md/);
+    assert.match(result.messages[0].content.text, /CONTINUOUS PHASE EXECUTION IS THE DEFAULT/);
+    for (const command of ['STOP', 'PAUSE', 'CONTINUE', 'PROCEED', 'STATUS']) {
+      assert.ok(result.messages[0].content.text.includes(command), 'prompt missing control command: ' + command);
+    }
+    assert.match(result.messages[0].content.text, /Questions and approvals remain normal/);
+    assert.match(result.messages[0].content.text, /immediately begin the next eligible phase/i);
   }
   const read = await client.callTool({ name: 'read_knowledge', arguments: { path: 'SKILL.md', line_count: 3 } });
   assert.equal(JSON.parse(read.content[0].text).startLine, 1);
@@ -43,6 +49,10 @@ async function exercise(client) {
   assert.equal(JSON.parse(list.content[0].text).documents.length, 5);
   const bundle = await client.callTool({ name: 'get_workflow_bundle', arguments: { topic: 'security' } });
   assert.ok(JSON.parse(bundle.content[0].text).documents.some(d => d.path.includes('anti-clone-account-lockout')));
+  const buildBundle = await client.callTool({ name: 'get_workflow_bundle', arguments: { topic: 'build' } });
+  const buildPaths = JSON.parse(buildBundle.content[0].text).documents.map(d => d.path);
+  assert.ok(buildPaths.includes('workflows/continuous-phase-execution.md'));
+  assert.ok(buildPaths.includes('templates/CONTINUOUS-EXECUTION-STATE.md'));
   const traversal = await client.callTool({ name: 'read_knowledge', arguments: { path: '../../.env' } });
   assert.equal(traversal.isError, true);
   const invalid = await client.callTool({ name: 'search_knowledge', arguments: { query: 'x'.repeat(501) } });
