@@ -15,7 +15,7 @@ failure behavior.
 | 3. stdio and authenticated HTTP, abuse limits | Verified locally | Actual subprocess stdio and loopback HTTP client exercise all MCP features. Security negatives for unauthorized/origin/host/method/body/protocol/limits. |
 | 4. Documentation, license inventory and CI | Verified locally | Clean lockfile install; 9/9 test suites passed; live npm audit zero reported vulnerabilities; 95/95 dependency notices matched committed inventory. Vercel entry point exercised directly; actual GitHub CI passed on Node 22 and 24. Vercel cloud build remains unverified. |
 | 5. GitHub checkpoint and review | Verified | Review branch mcp-production-app-builder; phase 02–04 trees match tested local snapshots byte-for-byte. GitHub Actions run 50792849492 completed successfully on Node 22 and 24. Main unchanged. |
-| 6. Vercel preview and deployment | BLOCKED / not authorized | No deployed endpoint; cloud build, platform rate limits, client smoke tests and owner approval outstanding. |\n| 7. Continuous phase execution and user controls | Verified | Mandatory workflow, state template, safe words, automatic phase progression, MCP server instructions/prompts and protocol-level regression tests added. GitHub Actions 51125880663 and 51125880723 passed on the Phase 07 implementation commit, including Node 22/24. |
+| 6. Vercel preview and deployment | BLOCKED / not authorized | Read-only Vercel check found a Hobby team but no Git-linked project for this repository. No project or deployment was created. Project linking, cloud build, platform rate limits, hosted client smoke tests and explicit release approval remain outstanding. |\n| 7. Continuous phase execution and user controls | Verified | Mandatory workflow, state template, safe words, automatic phase progression, MCP server instructions/prompts and protocol-level regression tests added. GitHub Actions 51125880663 and 51125880723 passed on the Phase 07 implementation commit, including Node 22/24. |
 
 The previously recorded catalog digest is superseded by the new workflow, template, SKILL and README updates. The catalog is regenerated from canonical sources during build/test; use the digest printed by the current CI run.
 
@@ -55,3 +55,6 @@ protocol tests cover the new sources. This phase was verified by independent Git
 Execution remains session-bound. The policy does not imply an always-on
 background agent after the host platform ends or suspends a run. Vercel deployment
 remains blocked and unauthorized.
+
+
+Read-only Vercel readiness check: the connected team reports the Hobby plan and its linked project list does not include this MCP repository. This does not establish free commercial eligibility or platform-level rate limits. No project creation, environment configuration, preview or production deployment was performed.
