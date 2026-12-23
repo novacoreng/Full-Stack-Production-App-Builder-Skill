@@ -35,6 +35,20 @@ Recognize the following commands case-insensitively when the user sends the word
 
 Command precedence is **STOP > PAUSE > mandatory approval/blocker > CONTINUE/PROCEED > default continuous execution**. STOP and PAUSE always take effect. CONTINUE and PROCEED never override security controls, legal review, owner permissions, budget limits, destructive-action confirmation or an explicit deployment approval gate.
 
+## Conditional Proceed button at gated phase boundaries
+
+A Proceed button is conditional, not a routine phase-navigation control. After a phase is complete and locked:
+
+- If the next phase/action is already authorized and has no unresolved user decision, continue immediately and do not show a button.
+- If the next phase/action needs explicit user approval, show one interactive button with a precise label naming the action and phase, for example **Proceed to Phase 06: Protected Preview** or **Authorize: Create and link the preview project**. State the scope and limits next to it.
+- The button must submit an explicit, scoped confirmation. Do not start the gated work until the click/confirmation is received.
+- Do not use a generic button to bundle unrelated permissions or bypass independent security, legal, cost, destructive-action, owner-permission or production-release gates.
+- Once the user confirms that scope, continue automatically through all subsequent eligible, already-authorized phases.
+- If the host cannot render interactive controls, provide a precise text command as a fallback.
+- Never imply that clicking a button itself creates a provider resource, passes a test or completes a deployment. Report those only after verification.
+
+Do not show a Proceed button merely because a phase report has been displayed. Show it only when there is a real approval gate.
+
 ## Questions and approvals remain normal
 
 Continuous execution is not permission to guess. Obtain the user's answer or explicit approval where required by the existing skill, product contract, platform policy or law. Examples include material unresolved requirements, irreversible/destructive production changes, spending, external communications, credential rotation, sensitive-data processing, legal decisions, brand selection where selection is required, and production deployment.
