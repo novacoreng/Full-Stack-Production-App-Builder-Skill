@@ -58,3 +58,16 @@ remains blocked and unauthorized.
 
 
 Read-only Vercel readiness check: the connected team reports the Hobby plan and its linked project list does not include this MCP repository. This does not establish free commercial eligibility or platform-level rate limits. No project creation, environment configuration, preview or production deployment was performed.
+
+
+## Owner-mandated Vercel release protocol (2026-12-29)
+
+- Deployment attempts: PROHIBITED until complete source audit and feasible local checks pass.
+- Required local gates: TypeScript check (if configured), lint (if configured), clean dependency install, dependency/security audit, production build, tests, license inventory. Missing commands/tools must be recorded NOT RUN, never passed by assumption.
+- Change control: review every code/configuration/test diff before commit. Consolidate required fixes into one verified commit.
+- Deployment limit: check quota/infrastructure after local gates. Exactly one protected Preview attempt is allowed, and only if all gates pass and quota is available.
+- Retry policy: any Vercel quota or infrastructure error stops deployment attempts. No repeated retries or alternate deployment workarounds.
+- Production: untouched; requires separate explicit owner approval.
+- Current checkpoint: 3a902a9984141f7fa0ffc043b3497df0ac767187 (Proceed-control documentation only).
+- Current audit/check status: source audit and local TypeScript/lint/dependency/build checks NOT RUN in this execution environment; no local checkout/runtime evidence available here. Existing CI success on the Proceed-control commit is not a substitute for the newly required local audit/check sequence.
+- Deployment attempts under this protocol: 0. Preview attempts allowed: 1 maximum after gates. Production attempts allowed: 0 without separate approval.

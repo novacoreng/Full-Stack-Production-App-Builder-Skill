@@ -94,6 +94,14 @@ of the skill repository.
   on a successful local test.
 
 
+## Owner-mandated Vercel deployment controls
+
+The deployment sequence is strictly gated: **source-code audit -> local checks -> review every code change -> one consolidated verified commit -> quota/infrastructure check -> exactly one protected Preview attempt**.
+
+Before any deployment attempt, audit the complete source diff, Vercel entry point/configuration, generated catalog, package manifests and lockfile, secrets/public output, and automatic deployment settings. Run TypeScript type checks, lint, clean dependency installation, dependency/security audit, production build, tests and license inventory locally wherever the project/tooling supports them. The current package scripts do not define dedicated TypeScript or lint commands; do not claim those checks pass unless a real configured command is run. Mark unavailable checks NOT RUN with reasons.
+
+Every code/configuration/test change must receive a documented diff review before commit. Consolidate required fixes into one reviewed, verified checkpoint commit. Check Vercel quota and infrastructure availability only after local gates pass. Trigger one protected Preview deployment at most. Any quota or infrastructure error ends deployment attempts for this release candidate: no repeated retries, alternate deployments or quota workarounds. Production remains untouched until the owner gives separate explicit approval. Preview authorization never implies Production authorization.
+
 ## Continuous phase execution
 
 The MCP server instructions and all six prompts require continuous progression

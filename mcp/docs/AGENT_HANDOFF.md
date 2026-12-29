@@ -10,6 +10,10 @@ verified without current live evidence and authorization. Deployment remains
 withheld; no secrets are committed or needed for stdio.
 
 
+## Vercel release guardrails
+
+Do not attempt deployment until source audit and feasible local checks are complete. Review every code/configuration/test diff before commit and consolidate necessary fixes into one verified commit. Run TypeScript, lint, dependency audit, production build, tests and license inventory where configured/possible; record unavailable checks as NOT RUN. Check quota only after local gates pass. Make at most one protected Preview attempt. A quota or infrastructure error stops further deployment attempts, with no retries or alternate deployment workarounds. Production remains untouched until separate explicit owner approval.
+
 Default to continuous phase execution. After each verified phase, report the
 full roadmap and immediately start the next eligible phase. Do not ask for
 routine proceed approval. Respect material questions and explicit approval

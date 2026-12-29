@@ -55,6 +55,20 @@ Continuous execution is not permission to guess. Obtain the user's answer or exp
 
 While waiting for an approval, continue independent tasks and phases that do not depend on it. If every remaining phase depends on the approval, record the exact decision required, the impact and the resume point. Do not repeatedly prompt the user or silently assume consent.
 
+## Vercel deployment stop/go protocol (owner-mandated)
+
+For this MCP repository, deployment attempts are prohibited until the source-code audit and all feasible local build checks are complete. Follow this exact order:
+
+1. **Source audit:** inspect the complete current branch diff against its parent, trace the Vercel entry point and build configuration, inspect dependency/lockfile changes, generated catalog inputs, secrets, public output exposure, and automatic deployment settings. Record findings and remediation.
+2. **Local checks:** run available TypeScript type-checking, lint, dependency audit, clean install, catalog/production build, tests, and license inventory. If a check/tool is unavailable or no local checkout/runtime exists, record it as NOT RUN with the reason; do not imply it passed. Add missing scripts only if justified and reviewed.
+3. **Change review:** review every source/configuration/test change and the final diff before committing. Do not commit unreviewed code.
+4. **Single checkpoint:** consolidate required fixes into one reviewed, verified commit. Avoid a series of speculative fix commits. Confirm the exact commit and clean diff.
+5. **Quota check:** inspect current Vercel quota/usage and relevant infrastructure status immediately before deployment. If quota is unavailable or Vercel reports quota/infrastructure failure, stop. Do not retry, redeploy, or create alternate deployments to work around the failure. Record the error and remediation required.
+6. **One Preview attempt:** only after steps 1-5 pass, trigger exactly one protected Preview deployment for the verified commit. Verify its result. No automatic deployment or repeated attempt.
+7. **Production isolation:** Production must remain untouched. A separate, explicit user approval is required before any production action, and no preview approval implies production approval.
+
+A quota or infrastructure error is a terminal blocker for the current deployment attempt. Do not repeatedly call deployment tools, retry the same deployment, or switch projects/teams to evade limits. Continue only read-only diagnosis or independent local work.
+
 ## Execution-session limitation
 
 This workflow governs an active agent execution. It does not create an always-on background process and cannot make an agent continue after the host platform has ended or suspended execution. Never promise work will continue while no execution runtime is active. Persist the handoff so the work can resume without repeating completed phases when the user returns or starts a new run.
