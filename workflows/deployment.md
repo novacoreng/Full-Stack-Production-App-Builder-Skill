@@ -22,6 +22,10 @@ Verify:
 
 Use protected production environments and least-privilege deployment credentials. Do not deploy unverified working-tree changes.
 
+## Vercel release stop/go controls
+
+When Vercel is the target, apply the owner-mandated release sequence documented in `SKILL.md` and `workflows/continuous-phase-execution.md`: source audit, feasible local checks, review every change, one consolidated verified release checkpoint, then quota/infrastructure inspection. Only one protected Preview attempt is permitted, after all gates pass, quota is available and the exact Preview action is explicitly authorized. A quota or infrastructure error ends attempts for that release candidate; do not retry or use alternate projects/deployments to evade the failure. Production requires separate explicit approval and must remain untouched otherwise. Record missing checks as NOT RUN and preserve the exact evidence and commit SHA.
+
 ## Post-deployment
 
 Run:

@@ -207,6 +207,8 @@ Use a protected preview first, then run an actual remote MCP-client smoke
 test including unauthorized/invalid-origin/over-budget requests before any
 production release. No automatic deployment is performed by CI.
 
+Before any Vercel deployment, the skill enforces a strict stop/go sequence: complete the source-code audit, run all feasible local checks, review every change, consolidate release fixes into one verified commit, and only then inspect quota/infrastructure. A protected Preview is limited to one attempt and requires passing gates, available quota and explicit Preview authorization. Quota or infrastructure errors stop further attempts for that release candidate; no retries or alternate deployment workarounds are allowed. Production remains isolated and requires separate explicit approval. Unavailable checks are recorded as NOT RUN, never assumed to pass. See [the canonical Vercel release gate](workflows/continuous-phase-execution.md#vercel-deployment-stopgo-protocol-owner-mandated).
+
 Remote clients need support for Streamable HTTP with a fixed bearer header.
 OAuth discovery, dynamic registration, interactive login, public marketplace
 submission, shared multi-tenant accounts, and legacy HTTP+SSE are not implemented.
